@@ -128,7 +128,7 @@ shell_detector() {
             separator
 
             echo ""
-            segundos=15
+            segundos=1 # 15s
             log_warn "${RED}SI NO ESTAS DE ACUERDO${NC} CON LO ANTERIOR Y QUIERES SEGUIR USANDO BASH; ${RED}CANCELA LA EJECUCIÓN DE SCRIPT AHORA MISMO (CTRL + C)${NC} Y ELIMINA EL PAQUETE ZSH O EL ARCHIVO .zshrc"
             echo ""
             log_info "Si quieres tomarte el tiempo de leer; cancela la ejecución del script (Ctrl + C)"
@@ -161,7 +161,7 @@ shell_detector() {
         log_warn "debes de instalar zsh y crear el archivo .zshrc en $HOME".
         log_warn "Opcionalmente puedes hacerla tu shell por defecto pero no es necesario si ya seguiste el paso anterior."
         separator
-        segundos=10
+        segundos=1 # 10
         for ((i=segundos; i>0; i--)); do
             echo -ne "\r${BLUE}[INFO]${NC} Continuando en $i segundos... \033[K"
             sleep 1
