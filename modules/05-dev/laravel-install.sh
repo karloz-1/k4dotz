@@ -22,6 +22,7 @@ if [ ! -d "$lamppDir" ]; then
     cd /tmp || die "No se pudo hacer cd"
     chmod 755 "$fileName" || die "No se pudo dar permisos al archivo [$tmpFile]"
     log_info "Instalando lampp..."
+    log_info "La instalación es silenciosa y no muestra nada, este proceso puede llevar unos minutos."
     sudo ./"$fileName" --mode unattended --unattendedmodeui minimal
     log_success "Lampp instalado en [/opt/lampp]"
 
