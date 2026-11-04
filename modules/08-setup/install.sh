@@ -10,6 +10,10 @@ module_setup() {
     
     # Cambiar shell por defecto a zsh
     log_info "Intentando cambiar la shell predeterminada a zsh"
+    if [[ "$is_shell_simulated" != true ]]; then
+        export SHELL="$(which bash)"
+        log_error "$SHELL"
+    fi
     if command_exists zsh; then
         if [ -f "$HOME/.zshrc" ]; then
             local current_shell=$(basename "$SHELL")

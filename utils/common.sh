@@ -141,6 +141,7 @@ shell_detector() {
             log_warn "Cambiando a zsh..."
             export SHELL="$(which zsh)"
             log_success "SHELL temporal = $SHELL"
+            is_shell_simulated=true
 
             for ((i=5; i>0; i--)); do
                 echo -ne "\r${BLUE}[INFO]${NC} Continuando en $i segundos... \033[K"
@@ -149,6 +150,7 @@ shell_detector() {
             echo ""
         else
             log_info "La shell por defecto ya es zsh. No hay acciones que realizar"
+            is_shell_simulated=false
             for ((i=5; i>0; i--)); do
                 echo -ne "\r${BLUE}[INFO]${NC} Continuando en $i segundos... \033[K"
                 sleep 1
