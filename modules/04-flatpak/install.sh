@@ -16,6 +16,7 @@ module_flatpak() {
         org.onlyoffice.desktopeditors
         it.mijorus.gearlever
         org.chromium.Chromium
+        com.dec05eba.gpu_screen_recorder
     )
     
     for app in "${flatpaks[@]}"; do
