@@ -34,6 +34,8 @@ module_packages() {
         python3
         git-filter-repo
         filezilla
+        libsecret-tools
+        yt-dlp
     )
     
     install_dependencies "${packages[@]}"
