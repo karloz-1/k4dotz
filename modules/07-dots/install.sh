@@ -7,10 +7,6 @@ module_dots() {
     local MODULE_FOLDER_NAME="07-dots"
     log_info "Aplicando configuraciones (dotfiles)..."
 
-    if ! command_exists dms && ! command_exists qs; then
-        die "No tienes DuxShell instalado. Debes de instalarlo desde [https://duxlabs.dev/]"
-    fi
-
     # Instalar dependencias
     install_dependencies "stow"
 
@@ -24,7 +20,11 @@ module_dots() {
     mkdir -p "$HOME_CONFIG" || die "No se pudo crear la carpeta $HOME_CONFIG"
 
     # ========== Instalar plugins ==========
-    source_script "$MODULE_FOLDER_NAME/duxshell-plugins-install.sh"
+    if command_exists dms && command_exists qs; then
+        source_script "$MODULE_FOLDER_NAME/duxshell-plugins-install.sh"
+    else
+        log_warn "[Dux Plugins] Debes de tener DuxShell instalado para plugins de DuxShell. Para instalarlo ingresa a [https://duxlabs.dev/]"
+    fi
 
 
     # ========================== Proceso de backup y enlace ================================
