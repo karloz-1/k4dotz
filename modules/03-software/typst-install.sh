@@ -1,27 +1,51 @@
 #!/bin/bash
 
 if ! command_exists typst; then
-    tmpfile="/tmp/typst-aarch64-unknown-linux-musl.tar.xz"
+    file_name="typst-x86_64-unknown-linux-musl"
+    file_extension=".tar.xz"
+    full_file="$file_name$file_extension"
+    echo "$full_file"
+    tmpfile="/tmp/$full_file"
 
-    if ! command_exists curl; then
-        log_info "Instalando dependencia: curl"
-        sudo DEBIAN_FRONTEND=noninteractive apt install -y curl
-    fi
+    install_dependencies "curl" "tar" "xz-utils"
 
     log_info "Descargando paquete de Typst desde github.com"
-    curl -fsSL -o "$tmpfile" \
-        "https://github.com/typst/typst/releases/download/v0.15.1/typst-aarch64-unknown-linux-musl.tar.xz"
+    curl -fL -o "$tmpfile" \
+        "https://github.com/typst/typst/releases/download/v0.15.1/typst-x86_64-unknown-linux-musl.tar.xz" || \
+               die "No se pudo descargar el archivo de typst desde github.com"
 
     log_info "Instalando Typst"
 
-    tar -xf "$tmpfile"
-    # mkdir -p ~/.local/bin
-    # if ! command_exists fish; then
-    #     sudo apt install -y fish
-    # else
-    #     fish -c 'fish_add_path ~/.local/bin'
-    # fi
+    cd /tmp || die "No se pudo acceder a la carpeta de archivos temporales del sistema"
+    tar -xf $full_file || die "No se pudo extraer el archivo $tmpfile"
+    mkdir -p "$HOME"/.local/bin || die "No se pudo crear la carpeta $HOME/.local/bin"
+    # Añadir el path de lampp al archivo rc de bash o zsh
+    add_bin_path(){
+        lampp_export_bin_path='export PATH="$HOME/.local/bin:$PATH"'
+        local rc_file="$HOME/$1"
+        if ! grep -qxF "$lampp_export_bin_path" "$rc_file"; then
+            log_info "Agregando la ruta de lampp en [$rc_file]"
+            echo "$lampp_export_bin_path" >> "$rc_file"
+            log_success "Ruta de ~/.local/bin añadida a [$rc_file]"
+        else
+            log_info "Ya tienes la ruta de lampp agregada en [$rc_file]"
+        fi
+    }
 
-    # log_info "Removiendo descarga temporal"
-    # rm -f "$tmpfile"
+    current_shell=$(basename "$SHELL")
+    case "$current_shell" in
+        zsh)
+            add_bin_path .zshrc
+            ;;
+        bash)
+            add_bin_path .bashrc
+            ;;
+    esac
+    
+    export PATH="$HOME/.local/bin:$PATH" || die "No se pudo agregar la carpeta $HOME/.local/bin a path de binarios del usuario"
+    mv $file_name/typst $HOME/.local/bin || die "No se pudo mover el archivo /tmp/$file_name/typst a $HOME/.local/bin"
+    log_info "Removiendo descarga temporal"
+    rm -f "$tmpfile" || die "No se puedo eliminar la descarga temporal de $tmpfile"
+else
+    log_warn "Typst ya está instalado"
 fi
