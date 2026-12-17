@@ -92,8 +92,15 @@ log_success "Todos los archivos de [niri] fueron correctamente enlazados en [$HO
 # ==========================================
 # 6. Autostart
 if command_exists dms && command_exists qs; then
-    prepare_and_backup ".config/autostart" "files.desktop"
-    prepare_and_backup ".config/autostart" "gpu-screen-recorder-ui.desktop"
+    autostart_files=(
+        files.desktop
+        gpu-screen-recorder-ui.desktop
+    )
+
+    # preparar y limpiar todos los archivos individuales
+    for file in "${autostart_files[@]}"; do
+        prepare_and_backup ".config/autostart" "$file"
+    done
     log_info "Enlazando paquete: [autostart]"
     stow --target="$HOME/.config/autostart" "autostart" || die "Fallo al enlazar autostart"
     log_success "Todos los archivos de [autostart] fueron correctamente enlazados en [$HOME/.config/autostart]"
