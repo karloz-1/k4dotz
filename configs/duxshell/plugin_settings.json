@@ -1,7 +1,11 @@
 {
   "dankKDEConnect": {
     "enabled": true,
-    "selectedDeviceId": "9081fe99e3714979acac9f543404136b"
+    "selectedDeviceId": "b5aa9269b1b84c8986bfbdde55f2ef4c"
+  },
+  "dankPomodoroTimer": {
+    "enabled": true,
+    "autoSetDND": true
   },
   "quickCapture": {
     "enabled": true,
@@ -10,7 +14,7 @@
     "backgroundDefaultSolidColorMode": "adaptive",
     "backgroundDefaultMode": "image",
     "backgroundImageFolder": "/home/k4rl0z/Pictures/Wallpapers",
-    "backgroundDefaultImagePath": "/home/k4rl0z/Pictures/Wallpapers/mountains.png",
+    "backgroundDefaultImagePath": "/home/k4rl0z/Pictures/Wallpapers/purple.jpg",
     "backgroundImageBlur": false,
     "backgroundImageDim": false,
     "backgroundDefaultShadow": 25,
@@ -21,7 +25,7 @@
     "color_palette_preset": "custom",
     "toolbar_color_primary": "#81D3DD",
     "toolbar_color_0": "#FFB4AB",
-    "toolbar_color_1": "#FF9800",
+    "toolbar_color_1": "#FF0000",
     "toolbar_color_2": "#2196F3",
     "toolbar_color_3": "#B1CBCF",
     "toolbar_color_4": "#252B2C",
@@ -35,11 +39,27 @@
     "middleClickAction": "region",
     "micDevice": "default_input",
     "systemAudioDevice": "default_output",
-    "recordingBackend": "auto",
+    "recordingBackend": "gpu-screen-recorder-flatpak",
     "recordingCodec": "auto",
-    "recordingQuality": "medium",
+    "recordingQuality": "very_high",
     "recordingScreenTarget": "screen",
     "backgroundDefaultAlignment": "center",
-    "backgroundDefaultAspectRatio": "auto"
+    "backgroundDefaultAspectRatio": "auto",
+    "recordMic": false,
+    "recordSystemAudio": true,
+    "recordingStatusLocation": "auto",
+    "showPillBorder": true,
+    "autoMinimize": false,
+    "modalDisplayMode": "modal",
+    "modalAspectRatio": "landscape"
+  },
+  "dmsThemeSync": {
+    "enabled": true,
+    "applyMatugenColors": true,
+    "qtPlatformTheme": "preserve",
+    "qtSyncMode": "manual",
+    "folderColorBaseThemeDark": "",
+    "folderColorBaseThemeLight": "",
+    "folderColorBaseTheme": ""
   }
 }

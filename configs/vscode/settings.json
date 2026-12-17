@@ -12,7 +12,9 @@
     "statusBar.noFolderBackground": "#384956",
     "statusBar.debuggingBackground": "#384956",
     "statusBar.foreground": "#D2E5F5",
-    "statusBar.debuggingForeground": "#D2E5F5"
+    "statusBar.debuggingForeground": "#D2E5F5",
+    "statusBarItem.prominentBackground": "#384956",
+    "statusBarItem.prominentForeground": "#D2E5F5"
   },
   "editor.formatOnSave": true,
   "redhat.telemetry.enabled": true,
@@ -42,7 +44,6 @@
   "editor.fontFamily": "'JetBrains Mono', 'Droid Sans Mono', monospace",
   "editor.fontLigatures": true,
   "liveServer.settings.donotShowInfoMsg": true,
-  "workbench.colorTheme": "Ayu Dark Bordered",
   "cSpell.language": "en,es",
   "explorer.confirmDelete": false,
   "workbench.editor.empty.hint": "hidden",
@@ -61,4 +62,8 @@
     "editor.defaultFormatter": "bmewburn.vscode-intelephense-client",
   },
   "explorer.confirmPasteNative": false,
+  "[java]": {
+    "editor.defaultFormatter": "redhat.java",
+  },
+  "workbench.colorTheme": "Ayu Dark Bordered",
 }
