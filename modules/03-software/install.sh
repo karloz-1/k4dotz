@@ -13,6 +13,9 @@ module_software() {
 
     # Typst
     # source_script "03-software/typst-install.sh"
+
+    # Appimage manager
+    source_script "03-software/app-manager-install.sh"
     
     log_success "Software manual instalado"
 }
