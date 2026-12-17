@@ -25,6 +25,7 @@ if command_exists code; then
         bradlc.vscode-tailwindcss
         ms-dotnettools.csdevkit
         bmewburn.vscode-intelephense-client
+        vscjava.vscode-java-pack
     )
 
     for ext in "${vscode_extensions[@]}"; do
