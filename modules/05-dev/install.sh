@@ -13,25 +13,25 @@ module_dev() {
     install_dependencies "curl"
     
     # Docker
-    # source_script "05-dev/docker-install.sh"
+    source_script "05-dev/docker-install.sh"
 
     # Java
     source_script "05-dev/java-install.sh"
 
     # Node.js (usando nvm)
-    # source_script "05-dev/nodejs-install.sh"
+    source_script "05-dev/nodejs-install.sh"
         
     # Cliente de APIs: Bruno
-    # source_script "05-dev/bruno-install.sh"
+    source_script "05-dev/bruno-install.sh"
 
     # .NET + C#
-    # source_script "05-dev/dotnet-install.sh"
+    source_script "05-dev/dotnet-install.sh"
 
     # Laravel + PHP + Lampp (Xampp) + composer
-    # source_script "05-dev/laravel-install.sh"
+    source_script "05-dev/laravel-install.sh"
 
     # Extensiones de VS Code
-    # source_script "05-dev/vscode-extensions-install.sh"
+    source_script "05-dev/vscode-extensions-install.sh"
     
     log_success "Herramientas de desarrollo configuradas"
 }
