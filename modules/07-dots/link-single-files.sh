@@ -4,7 +4,7 @@
 prepare_and_backup() {
     local path="$1" # .config/Code/User || vacio ""
     local file_name="$2" # settings.json
-    
+
     # Si el path está vacío, el archivo va directo al HOME
     if [[ "$path" == "" ]]; then
         local file_path="$file_name"
@@ -21,7 +21,7 @@ prepare_and_backup() {
 
     if [ -f "$HOME/$file_path" ]; then
         log_warn "El archivo ubicado en: [$HOME/$file_path] existe. Moviéndolo al backup..."
-        
+
         if [ -L "$HOME/$file_path" ]; then
             log_warn "El archivo: [$HOME/$file_path] fue detectado como un enlace simbólico. Eliminando SIN GUARDAR BACKUP..."
             rm -f "$HOME/$file_path" || die "No se pudo eliminar el archivo $HOME/$file_path"
@@ -85,6 +85,7 @@ log_success "[kitty.conf] correctamente enlazado"
 # ==========================================
 prepare_and_backup ".config/niri" "config.kdl"
 prepare_and_backup ".config/niri/dms" "binds.kdl"
+prepare_and_backup ".config/niri/dms" "layout.kdl"
 log_info "Enlazando paquete: [niri]"
 stow --target="$HOME/.config/niri" "niri" || die "Fallo al enlazar niri"
 log_success "Todos los archivos de [niri] fueron correctamente enlazados en [$HOME/.config/niri]"
