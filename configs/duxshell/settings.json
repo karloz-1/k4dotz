@@ -133,13 +133,28 @@
       "cursorHideTimeout": 0
     }
   },
-  "connectedFrameBarStyleBackups": {},
+  "connectedFrameBarStyleBackups": {
+    "default": {
+      "shadowIntensity": 0,
+      "squareCorners": false,
+      "attachToScreenEdge": false,
+      "gothCornersEnabled": false,
+      "borderEnabled": false
+    },
+    "dot1792549675575": {
+      "shadowIntensity": 0,
+      "squareCorners": false,
+      "attachToScreenEdge": false,
+      "gothCornersEnabled": false,
+      "borderEnabled": false
+    }
+  },
   "barConfigs": [
     {
       "id": "default",
       "name": "Main Bar",
       "enabled": true,
-      "position": 0,
+      "position": 2,
       "screenPreferences": [
         "all"
       ],
@@ -173,7 +188,7 @@
         },
         {
           "id": "notificationButton",
-          "enabled": false
+          "enabled": true
         },
         {
           "id": "battery",
@@ -181,13 +196,13 @@
         },
         {
           "id": "controlCenterButton",
-          "enabled": false
+          "enabled": true
         }
       ],
       "spacing": 8,
       "innerPadding": 2,
       "bottomGap": 0,
-      "transparency": 1,
+      "transparency": 0.77,
       "widgetTransparency": 0.85,
       "squareCorners": false,
       "noBackground": false,
@@ -250,7 +265,6 @@
       "islandInteractionMode": "click",
       "islandOuterGap": 4,
       "barLengthMode": "full",
-      "island": true,
       "islandDashTabs": false,
       "islandMediaClockVisible": true,
       "islandSatelliteFollowInterfaceStyle": true,
@@ -393,12 +407,12 @@
       "trigger": "qrg"
     }
   },
-  "frameEnabled": false,
+  "frameEnabled": true,
   "frameThickness": 12,
   "frameRounding": 24,
   "frameShowOnOverview": true,
   "frameBlurEnabled": false,
-  "frameBarInsetPadding": 12,
+  "frameBarInsetPadding": -1,
   "configVersion": 42,
   "radiusStrength": 50,
   "blurBorderEnabled": true,
@@ -423,8 +437,8 @@
       "bottomGap": 0,
       "transparency": 1,
       "followInterfaceStyle": true,
-      "autoHide": false,
-      "smartAutoHide": true,
+      "autoHide": true,
+      "smartAutoHide": false,
       "useOverlayLayer": false,
       "editOnRightClick": true,
       "showOnFullscreen": false,
@@ -754,5 +768,10 @@
   "frameCloseGaps": true,
   "audioMono": false,
   "osdPosition": 7,
-  "widgetBackgroundColor": "s"
+  "widgetBackgroundColor": "default",
+  "frameLauncherArcExtender": false,
+  "frameLauncherEdgeHover": false,
+  "focusRingEnabled": true,
+  "floatingWindowTitleBars": true,
+  "frameBarSize": 40
 }
