@@ -2,8 +2,8 @@
 
 Instalador en Bash que replica mi máquina Ubuntu: paquetes, software manual, Flatpaks, herramientas de desarrollo, dotfiles y ajustes finales.
 
-<img src="docs/assets/showcase/desktop.png" alt="Descripción" width="300">
-<img src="docs/assets/showcase/fastfetch.png" alt="Descripción" width="300">
+<img src="docs/assets/showcase/desktop.png" alt="Descripción" width="600">
+<img src="docs/assets/showcase/fastfetch.png" alt="Descripción" width="600">
 
 ## Requisitos
 
