@@ -1,6 +1,6 @@
 #!/bin/bash
 
-if ! command_exists typst || [[ ! -f "$HOME"/.local/bin/typst ]]; then
+if ! command_exists typst && [[ ! -f "$HOME"/.local/bin/typst ]]; then
     file_name="typst-x86_64-unknown-linux-musl"
     file_extension=".tar.xz"
     full_file="$file_name$file_extension"
@@ -23,11 +23,11 @@ if ! command_exists typst || [[ ! -f "$HOME"/.local/bin/typst ]]; then
         lampp_export_bin_path='export PATH="$HOME/.local/bin:$PATH"'
         local rc_file="$HOME/$1"
         if ! grep -qxF "$lampp_export_bin_path" "$rc_file"; then
-            log_info "Agregando la ruta de lampp en [$rc_file]"
+            log_info "Agregando la ruta de typst en [$rc_file]"
             echo "$lampp_export_bin_path" >> "$rc_file"
             log_success "Ruta de ~/.local/bin añadida a [$rc_file]"
         else
-            log_info "Ya tienes la ruta de lampp agregada en [$rc_file]"
+            log_info "Ya tienes la ruta de typst agregada en [$rc_file]"
         fi
     }
 
