@@ -5,14 +5,13 @@ source "$(dirname "$0")/../../utils/common.sh"
 
 module_setup() {
     log_info "Configuración final..."
-    
+
     # TODO: Añadir configuraciones finales aquí
-    
+
     # Cambiar shell por defecto a zsh
     log_info "Intentando cambiar la shell predeterminada a zsh"
-    if [[ "$is_shell_simulated" != true ]]; then
-        export SHELL="$(which bash)"
-        log_error "$SHELL"
+    if [[ "$is_shell_simulated" == "true" ]]; then
+        export SHELL="$original_shell"
     fi
     if command_exists zsh; then
         if [ -f "$HOME/.zshrc" ]; then
@@ -30,11 +29,11 @@ module_setup() {
     else
         log_warn "Para que la shell predeterminada sea zsh debes de tener zsh instalado"
     fi
-    
+
     log_info "Actualizando caché de fuentes"
     sudo fc-cache -f -v || die "No se pude actualizar la cache de las fuentes"
     log_success "Caché de fuentes actualizada con exito"
-    
+
     log_success "Configuración final completada"
 }
 
