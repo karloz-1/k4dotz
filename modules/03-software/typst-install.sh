@@ -1,10 +1,9 @@
 #!/bin/bash
 
-if ! command_exists typst; then
+if ! command_exists typst || [[ ! -f "$HOME"/.local/bin/typst ]]; then
     file_name="typst-x86_64-unknown-linux-musl"
     file_extension=".tar.xz"
     full_file="$file_name$file_extension"
-    echo "$full_file"
     tmpfile="/tmp/$full_file"
 
     install_dependencies "curl" "tar" "xz-utils"
