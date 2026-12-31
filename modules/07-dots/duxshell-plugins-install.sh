@@ -1,4 +1,5 @@
 #!/bin/bash
+set -euo pipefail
 
 log_info "Instalando plugins de DuxShell"
 local plugins=(

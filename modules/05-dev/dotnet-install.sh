@@ -1,4 +1,5 @@
 #!/bin/bash
+set -euo pipefail
 
 if ! command_exists dotnet; then
     log_info "Instalando .NET + C#..."

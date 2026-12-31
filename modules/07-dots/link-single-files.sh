@@ -1,4 +1,5 @@
 #!/bin/bash
+set -euo pipefail
 
 # Esta función AHORA SOLO hace las carpetas y los backups (ya no ejecuta stow)
 prepare_and_backup() {

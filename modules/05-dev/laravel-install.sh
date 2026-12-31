@@ -1,4 +1,5 @@
 #!/bin/bash
+set -euo pipefail
 
 # ========== Descargar e instalar lampp (xampp) ==========
 lamppDir="/opt/lampp"

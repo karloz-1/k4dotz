@@ -1,5 +1,6 @@
 #!/bin/bash
 # modules/08-setup/install.sh - Configuración final
+set -euo pipefail
 
 source "$(dirname "$0")/../../utils/common.sh"
 

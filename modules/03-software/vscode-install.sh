@@ -1,4 +1,5 @@
 #!/bin/bash
+set -euo pipefail
 
 if ! command_exists code; then
     tmpfile="/tmp/vscode.deb"

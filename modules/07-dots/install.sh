@@ -1,5 +1,6 @@
 #!/bin/bash
 # modules/07-dots/install.sh - Configuraciones (dotfiles)
+set -euo pipefail
 
 source "$(dirname "$0")/../../utils/common.sh"
 
@@ -34,7 +35,7 @@ module_dots() {
     # ========= $HOME/.config files ============
     source_script "$MODULE_FOLDER_NAME/link-single-files.sh"
     # source_script "$MODULE_FOLDER_NAME/link-folders.sh"
-    
+
     log_success "Configuraciones (dotfiles) aplicadas"
 }
 

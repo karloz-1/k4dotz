@@ -1,4 +1,5 @@
 #!/bin/bash
+set -euo pipefail
 
 # Agregar el repositorio de bruno
 if ! grep -r "bruno" /etc/apt/sources.list.d/ &>/dev/null; then

@@ -1,4 +1,6 @@
 #!/bin/bash
+set -euo pipefail
+
 file_name="AppManager-3.8.0-anylinux-x86_64.AppImage"
 DOWNLOADS_DIR="$(xdg-user-dir DOWNLOAD)"
 file="$DOWNLOADS_DIR/$file_name"

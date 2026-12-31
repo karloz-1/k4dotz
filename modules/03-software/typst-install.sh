@@ -1,4 +1,5 @@
 #!/bin/bash
+set -euo pipefail
 
 if ! command_exists typst && [[ ! -f "$HOME"/.local/bin/typst ]]; then
     file_name="typst-x86_64-unknown-linux-musl"
@@ -40,7 +41,7 @@ if ! command_exists typst && [[ ! -f "$HOME"/.local/bin/typst ]]; then
             add_bin_path .bashrc
             ;;
     esac
-    
+
     export PATH="$HOME/.local/bin:$PATH" || die "No se pudo agregar la carpeta $HOME/.local/bin a path de binarios del usuario"
     mv $file_name/typst $HOME/.local/bin || die "No se pudo mover el archivo /tmp/$file_name/typst a $HOME/.local/bin"
     log_info "Removiendo descarga temporal"

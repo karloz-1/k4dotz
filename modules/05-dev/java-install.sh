@@ -1,4 +1,5 @@
 #!/bin/bash
+set -euo pipefail
 # https://adoptium.net/es/installation/linux#instalaci%C3%B3n-de-paquetes-deb-en-debian-o-ubuntu
 if ! command_exists java; then
     install_dependencies "wget" "apt-transport-https" "gpg"

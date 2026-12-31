@@ -1,4 +1,5 @@
 #!/bin/bash
+set -euo pipefail
 
 if ! command_exists steam; then
     tmpfile="/tmp/steam.deb"

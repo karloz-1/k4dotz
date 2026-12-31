@@ -1,4 +1,5 @@
 #!/bin/bash
+set -euo pipefail
 
 fontsDir="$HOME/.local/share/fonts"
 fontFile="$fontsDir/JetBrainsMonoNerdFont-Regular.ttf"
@@ -26,4 +27,3 @@ if [ ! -f "$fontFile" ]; then
 else
     log_warn "JetBrainsMono-NerdFont ya está instalado"
 fi
-

@@ -1,5 +1,6 @@
 #!/bin/bash
 # utils/common.sh - Funciones auxiliares para los módulos
+set -euo pipefail
 
 # Directorio del proyecto (raíz)
 PROJECT_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"

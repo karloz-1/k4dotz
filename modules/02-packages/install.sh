@@ -1,5 +1,6 @@
 #!/bin/bash
 # modules/02-packages/install.sh - Paquetes del sistema
+set -euo pipefail
 
 source "$(dirname "$0")/../../utils/common.sh"
 
@@ -10,7 +11,7 @@ module_packages() {
 
     # Auto-accept microsoft EULA for ttf-mscorefonts-installer package
     echo "ttf-mscorefonts-installer msttcorefonts/accepted-mscorefonts-eula select true" | debconf-set-selections
-    
+
     # Añadir paquetes aquí
     local packages=(
         curl
@@ -37,7 +38,7 @@ module_packages() {
         libsecret-tools
         yt-dlp
     )
-    
+
     install_dependencies "${packages[@]}"
 
     # Instalar la fuente JetBrainsMono Nerd Font

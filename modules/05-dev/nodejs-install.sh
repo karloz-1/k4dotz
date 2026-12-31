@@ -1,4 +1,5 @@
 #!/bin/bash
+set -euo pipefail
 
 if ! command_exists node; then
     log_info "Instalando NodeJs..."
@@ -14,4 +15,3 @@ if ! command_exists node; then
 else
     log_warn "NodeJS ya está instalado"
 fi
-
