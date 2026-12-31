@@ -7,7 +7,7 @@ export NVM_DIR="$HOME/.nvm"
 [ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
 
 # opencode
-export PATH=/home/k4rl0z/.opencode/bin:$PATH
+export PATH="/home/$USER/.opencode/bin:$PATH"
 export PATH="$HOME"/.local/bin:$PATH
 
 #############################################################
@@ -33,7 +33,7 @@ alias cat='batcat'
 alias g='git'
 alias gcm='git commit -m'
 
-alias update='sudo apt update && sudo apt upgrade -y && sudo apt autoremove -y'
+alias update='sudo apt update && sudo apt upgrade -y && sudo apt autoremove -y && flatpak update -y'
 
 alias lz='lazygit'
 

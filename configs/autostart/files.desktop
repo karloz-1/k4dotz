@@ -1,0 +1,4 @@
+[Desktop Entry]
+Type=Application
+Name=Files
+Exec=dfiles run -d --hidden
