@@ -18,7 +18,7 @@ module_setup() {
             local current_shell=$(basename "$SHELL")
             if [[ "$current_shell" != "zsh" ]]; then
                 log_info "Cambiando shell por defecto a zsh..."
-                chsh -s "$(which zsh)" || die "No se pudo cambiar la shell predeterminada a zsh"
+                sudo chsh -s "$(which zsh)" || die "No se pudo cambiar la shell predeterminada a zsh"
                 log_success "Shell cambiada a zsh"
             else
                 log_warn "zsh ya es la shell por defecto"
