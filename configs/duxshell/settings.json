@@ -192,7 +192,8 @@
         },
         {
           "id": "battery",
-          "enabled": true
+          "enabled": true,
+          "batteryDirection": "vertical"
         },
         {
           "id": "controlCenterButton",
@@ -413,7 +414,7 @@
   "frameShowOnOverview": true,
   "frameBlurEnabled": false,
   "frameBarInsetPadding": -1,
-  "configVersion": 42,
+  "configVersion": 52,
   "radiusStrength": 50,
   "blurBorderEnabled": true,
   "dockConfigs": [
@@ -434,6 +435,7 @@
       "spacing": 8,
       "itemSpacing": 12,
       "margin": 12,
+      "notch": false,
       "bottomGap": 0,
       "transparency": 1,
       "followInterfaceStyle": true,
@@ -441,10 +443,12 @@
       "smartAutoHide": false,
       "useOverlayLayer": false,
       "editOnRightClick": true,
+      "showEditWidgetsInContextMenu": true,
       "showOnFullscreen": false,
       "openOnOverview": false,
       "groupByApp": false,
       "separatePinnedAndRunningApps": false,
+      "showRunningApps": true,
       "restoreSpecialWorkspaceOnClick": false,
       "isolateDisplays": false,
       "indicatorStyle": "circle",
@@ -773,5 +777,14 @@
   "frameLauncherEdgeHover": false,
   "focusRingEnabled": true,
   "floatingWindowTitleBars": true,
-  "frameBarSize": 40
+  "frameBarSize": 40,
+  "motionDuration": 0,
+  "controlCenterColumns": 8,
+  "reduceMotion": false,
+  "useAutoLocation": false,
+  "iconThemeDark": "dux-icons",
+  "iconAppStyle": "tinted",
+  "iconFinish": "highlight",
+  "iconShape": "squircle",
+  "iconFinishStrength": -1
 }
